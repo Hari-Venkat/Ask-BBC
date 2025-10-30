@@ -38,7 +38,7 @@ export function CompanionBots() {
   }, [selectedCharId, selectedCharacter.name, characterAvatar]);
 
   useEffect(() => {
-    messagesEndref.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isPending]);
 
   const handleCharacterChange = (charId: string) => {
