@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "bbc-logo",
+      "description": "BBC ChatWise bot avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1662052955098-042b46e60c2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuZXdzJTIwbG9nb3xlbnwwfHx8fDE3NjE4MzMzOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "news logo"
+    },
+    {
+      "id": "sherlock-avatar",
+      "description": "Sherlock Holmes companion bot avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1677179573980-c08b0d24cb03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkZXRlY3RpdmUlMjBwcm9maWxlfGVufDB8fHx8MTc2MTgzMzM5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "detective profile"
+    },
+    {
+      "id": "tardis-avatar",
+      "description": "The TARDIS companion bot avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1698868551157-22199113e2e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwb2xpY2UlMjBib3h8ZW58MHx8fHwxNzYxODMzMzkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "police box"
+    }
+  ]
 }
