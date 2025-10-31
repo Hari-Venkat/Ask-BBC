@@ -11,12 +11,9 @@ export type QuestionResult = {
 } | {
   type: 'error';
   message: string;
-} | {
-  type: 'escalated';
-  message: string;
 };
 
-export async function handleQuestion(question: string): Promise<QuestionResult> {
+export async function handleQuestion(question: string, childSafe: boolean): Promise<QuestionResult> {
   try {
     const moderation = await moderateContent({ text: question });
     if (!moderation.isSafe) {
@@ -24,10 +21,10 @@ export async function handleQuestion(question: string): Promise<QuestionResult> 
     }
 
     if (moderation.requiresReview) {
-      return { type: 'error', message: "This topic is sensitive and I cannot provide an answer at this time." };
+        return { type: 'error', message: "This topic is sensitive and I cannot provide an answer at this time." };
     }
 
-    const qaResult = await answerQuestion({ question });
+    const qaResult = await answerQuestion({ question, childSafe });
     
     // Simulate a slightly longer response time for better UX
     await new Promise(resolve => setTimeout(resolve, 1000));
@@ -52,14 +49,14 @@ export type ChatResult = {
   message: string;
 };
 
-export async function handleCompanionChat(characterName: string, userMessage: string): Promise<ChatResult> {
+export async function handleCompanionChat(characterName: string, userMessage: string, childSafe: boolean): Promise<ChatResult> {
   try {
     const moderation = await moderateContent({ text: userMessage });
     if (!moderation.isSafe) {
       return { type: 'error', message: moderation.reason || 'Your message could not be processed due to content policies.' };
     }
     
-    const botResult = await companionBotChat({ characterName, userMessage });
+    const botResult = await companionBotChat({ characterName, userMessage, childSafe });
     
     // Simulate a slightly longer response time
     await new Promise(resolve => setTimeout(resolve, 1000));

@@ -12,7 +12,11 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const bbcBotAvatar = PlaceHolderImages.find(img => img.id === 'bbc-logo')?.imageUrl || '';
 
-export function QAndA() {
+interface QAndAProps {
+  childSafe: boolean;
+}
+
+export function QAndA({ childSafe }: QAndAProps) {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'initial',
@@ -39,7 +43,7 @@ export function QAndA() {
     setInput('');
     setIsLoading(true);
 
-    const result = await handleQuestion(currentInput);
+    const result = await handleQuestion(currentInput, childSafe);
     
     let botMessage: Message;
     if (result.type === 'success') {
@@ -63,13 +67,13 @@ export function QAndA() {
   };
 
   return (
-    <Card className="flex flex-col h-[80vh] md:h-[70vh] max-h-[800px] md:max-h-[700px]">
-      <CardHeader className="p-4 sm:p-6">
-        <CardTitle>Trusted Q&amp;A</CardTitle>
-        <CardDescription>Get neutral, sourced answers to your questions.</CardDescription>
+    <Card className="flex flex-col h-[80vh] md:h-[70vh] max-h-[800px] md:max-h-[700px] border-0 shadow-none">
+      <CardHeader className="p-0 sm:p-0 mb-4">
+        <CardTitle className="hidden">Trusted Q&amp;A</CardTitle>
+        <CardDescription className="hidden">Get neutral, sourced answers to your questions.</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 overflow-hidden p-4 sm:p-6 pt-0">
-        <ScrollArea className="h-full">
+      <CardContent className="flex-1 overflow-hidden p-0 sm:p-0">
+        <ScrollArea className="h-full pr-4 -mr-4">
           <div className="space-y-6 pr-4">
             {messages.map((msg) => (
               <ChatMessage key={msg.id} {...msg} />
@@ -85,7 +89,7 @@ export function QAndA() {
           </div>
         </ScrollArea>
       </CardContent>
-      <CardFooter className="p-4 sm:p-6 pt-0">
+      <CardFooter className="p-0 sm:p-0 pt-4">
         <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
           <Input
             type="text"

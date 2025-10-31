@@ -13,6 +13,7 @@ import {z} from 'genkit';
 
 const AnswerQuestionInputSchema = z.object({
   question: z.string().describe('The question to answer.'),
+  childSafe: z.boolean().optional().describe('Whether to provide a child-safe answer.'),
 });
 export type AnswerQuestionInput = z.infer<typeof AnswerQuestionInputSchema>;
 
@@ -36,10 +37,13 @@ const prompt = ai.definePrompt({
   input: {schema: AnswerQuestionInputSchema},
   output: {schema: AnswerQuestionOutputSchema},
   prompt: `Answer the following question using only information from BBC articles. Include citations and links to the original articles.
+{{#if childSafe}}
+The answer must be suitable for a young child, using simple language and avoiding complex or sensitive details.
+{{/if}}
 
 Question: {{{question}}}
 
-Answer:`, 
+Answer:`,
 });
 
 const answerQuestionFlow = ai.defineFlow(
