@@ -13,7 +13,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 210 7% 15%;
 
-    --primary: 0 79% 41%;
+    --primary: 0 72% 51%; /* BBC Red */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 20% 98%;
@@ -22,15 +22,15 @@
     --muted: 210 20% 94%;
     --muted-foreground: 210 5% 45%;
 
-    --accent: 0 79% 41%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 210 20% 94%;
+    --accent-foreground: 210 7% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 210 15% 88%;
     --input: 210 15% 92%;
-    --ring: 0 79% 41%;
+    --ring: 0 72% 51%;
 
     --radius: 0.5rem;
   }
@@ -44,7 +44,7 @@
     --popover: 20 14% 4%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 0 79% 51%;
+    --primary: 0 72% 51%; /* BBC Red */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 24 10% 10%;
@@ -53,15 +53,15 @@
     --muted: 24 10% 10%;
     --muted-foreground: 0 0% 63.9%;
 
-    --accent: 0 79% 51%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 24 10% 10%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 24 10% 20%;
     --input: 24 10% 20%;
-    --ring: 0 79% 51%;
+    --ring: 0 72% 51%;
   }
 }
 

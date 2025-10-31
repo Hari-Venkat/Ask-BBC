@@ -15,7 +15,7 @@ export function ChatMessage({ sender, content, avatarUrl, citations }: Message) 
   const isSystem = sender === 'system';
 
   const avatar = (
-    <Avatar className="h-8 w-8 border-2 border-white dark:border-zinc-800">
+    <Avatar className="h-8 w-8 border-2 border-background">
       {avatarUrl && <AvatarImage src={avatarUrl} alt={`${sender} avatar`} />}
       <AvatarFallback>
         {isBot || isSystem ? <Bot className="h-5 w-5" /> : <User className="h-5 w-5" />}
@@ -37,14 +37,14 @@ export function ChatMessage({ sender, content, avatarUrl, citations }: Message) 
       {isBot && avatar}
       <div
         className={cn(
-          'max-w-sm rounded-lg px-4 py-3 shadow-md md:max-w-md lg:max-w-lg',
+          'max-w-md rounded-lg px-4 py-3 shadow-sm md:max-w-lg lg:max-w-xl',
           {
-            'bg-secondary text-secondary-foreground': isBot,
+            'bg-card text-card-foreground': isBot,
             'bg-primary text-primary-foreground': !isBot,
           }
         )}
       >
-        <div className="prose prose-sm prose-p:leading-relaxed max-w-none whitespace-pre-wrap">{content}</div>
+        <div className="prose prose-sm prose-p:leading-relaxed max-w-none whitespace-pre-wrap dark:prose-invert prose-p:text-current">{content}</div>
         {citations && citations.length > 0 && (
           <div className="mt-3 border-t border-black/10 pt-3 dark:border-white/10">
             <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold">
@@ -58,9 +58,9 @@ export function ChatMessage({ sender, content, avatarUrl, citations }: Message) 
                     href={citation.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn('block truncate  underline decoration-black/50 underline-offset-2 transition-colors dark:decoration-white/50',
-                      !isBot && 'text-primary-foreground/80 hover:text-primary-foreground hover:decoration-primary-foreground',
-                      isBot && 'text-secondary-foreground/80 hover:text-secondary-foreground hover:decoration-secondary-foreground'
+                    className={cn('block truncate underline decoration-current/50 underline-offset-2 transition-colors hover:decoration-current',
+                      !isBot && 'text-primary-foreground/80 hover:text-primary-foreground',
+                      isBot && 'text-card-foreground/80 hover:text-card-foreground'
                     )}
                   >
                     {citation.title}

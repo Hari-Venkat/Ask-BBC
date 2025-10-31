@@ -5,12 +5,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-secondary/50">
+    <div className="flex flex-col min-h-screen bg-secondary/50 dark:bg-background">
       <Header />
-      <main className="flex-1 p-4 md:p-6">
+      <main className="flex-1 p-4 md:p-6 lg:p-8">
         <Tabs defaultValue="q-and-a" className="max-w-7xl mx-auto">
           <div className="flex justify-center">
-            <TabsList className="grid w-full max-w-sm grid-cols-2 mb-4 sm:mb-6">
+            <TabsList className="grid w-full max-w-md grid-cols-2 mb-4 sm:mb-6">
               <TabsTrigger value="q-and-a">Trusted Q&amp;A</TabsTrigger>
               <TabsTrigger value="companion-bots">Companion Bots</TabsTrigger>
             </TabsList>
