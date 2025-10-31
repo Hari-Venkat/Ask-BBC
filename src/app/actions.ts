@@ -24,8 +24,7 @@ export async function handleQuestion(question: string): Promise<QuestionResult> 
     }
 
     if (moderation.requiresReview) {
-      // For sensitive topics that require review, we will still try to answer them
-      // instead of escalating immediately. The underlying model has its own safety checks.
+      return { type: 'error', message: "This topic is sensitive and I cannot provide an answer at this time." };
     }
 
     const qaResult = await answerQuestion({ question });
