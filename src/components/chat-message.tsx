@@ -25,8 +25,8 @@ export function ChatMessage({ sender, content, avatarUrl, citations }: Message) 
 
   if (isSystem) {
     return (
-      <div className="flex items-center justify-center gap-2 p-4 text-sm text-muted-foreground">
-        <AlertTriangle className="h-5 w-5 text-destructive" />
+      <div className="flex items-center justify-center gap-3 p-4 text-sm text-destructive">
+        <AlertTriangle className="h-5 w-5" />
         <span className="max-w-md text-center">{content}</span>
       </div>
     );
@@ -37,16 +37,16 @@ export function ChatMessage({ sender, content, avatarUrl, citations }: Message) 
       {isBot && avatar}
       <div
         className={cn(
-          'max-w-sm rounded-xl px-4 py-3 shadow-sm md:max-w-md lg:max-w-lg',
+          'max-w-sm rounded-xl px-4 py-3 shadow-md md:max-w-md lg:max-w-lg',
           {
-            'bg-card text-foreground': isBot,
-            'bg-accent text-accent-foreground': !isBot,
+            'bg-card text-card-foreground': isBot,
+            'bg-primary text-primary-foreground': !isBot,
           }
         )}
       >
-        <div className="whitespace-pre-wrap">{content}</div>
+        <div className="prose prose-sm prose-p:leading-relaxed max-w-none whitespace-pre-wrap">{content}</div>
         {citations && citations.length > 0 && (
-          <div className="mt-4 border-t border-border pt-3">
+          <div className="mt-4 border-t border-primary/20 pt-3">
             <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold">
               <BookText className="h-4 w-4" />
               Sources
@@ -58,7 +58,7 @@ export function ChatMessage({ sender, content, avatarUrl, citations }: Message) 
                     href={citation.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block truncate underline decoration-primary/50 underline-offset-2 transition-colors hover:text-primary"
+                    className="block truncate text-primary/80 underline decoration-primary/50 underline-offset-2 transition-colors hover:text-primary hover:decoration-primary"
                   >
                     {citation.title}
                   </a>
