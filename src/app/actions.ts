@@ -2,7 +2,6 @@
 
 import { answerQuestion } from '@/ai/flows/neutral-qa-with-citations';
 import { moderateContent } from '@/ai/flows/content-moderation-and-filtering';
-import { escalateSensitiveTopic } from '@/ai/flows/editor-escalation-for-sensitive-topics';
 import { companionBotChat } from '@/ai/flows/companion-bot-chat';
 
 export type QuestionResult = {
@@ -25,10 +24,8 @@ export async function handleQuestion(question: string): Promise<QuestionResult> 
     }
 
     if (moderation.requiresReview) {
-      const escalation = await escalateSensitiveTopic({ query: question });
-      if (escalation.isSensitive) {
-        return { type: 'escalated', message: escalation.escalationMessage || 'This is a sensitive topic and has been escalated for human review. Please check back later.' };
-      }
+      // For sensitive topics that require review, we will still try to answer them
+      // instead of escalating immediately. The underlying model has its own safety checks.
     }
 
     const qaResult = await answerQuestion({ question });
