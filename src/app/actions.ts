@@ -20,10 +20,10 @@ export async function handleQuestion(question: string, childSafe: boolean): Prom
       return { type: 'error', message: moderation.reason || 'Your question could not be processed due to content policies. Please rephrase and try again.' };
     }
 
-    // If the topic is sensitive, only block it if child-safe mode is OFF.
-    // If child-safe mode is ON, proceed to get a simplified answer.
-    if (moderation.requiresReview && !childSafe) {
-        return { type: 'error', message: "This topic is sensitive and I cannot provide an answer at this time." };
+    // If the topic requires review and child-safe mode is ON, we should block it.
+    // If child-safe mode is OFF, we should proceed to get a regular answer.
+    if (moderation.requiresReview && childSafe) {
+        return { type: 'error', message: "This topic is sensitive and I cannot provide an answer at this time while in Child-Safe mode." };
     }
 
     const qaResult = await answerQuestion({ question, childSafe });
@@ -58,9 +58,9 @@ export async function handleCompanionChat(characterName: string, userMessage: st
       return { type: 'error', message: moderation.reason || 'Your message could not be processed due to content policies.' };
     }
     
-    // If the message is sensitive, only block it if child-safe mode is OFF.
-    if (moderation.requiresReview && !childSafe) {
-        return { type: 'error', message: "This topic is too sensitive for our companion bot to discuss." };
+    // If the message is sensitive, only block it if child-safe mode is ON.
+    if (moderation.requiresReview && childSafe) {
+        return { type: 'error', message: "This topic is too sensitive for our companion bot to discuss in Child-Safe mode." };
     }
 
     const botResult = await companionBotChat({ characterName, userMessage, childSafe });
