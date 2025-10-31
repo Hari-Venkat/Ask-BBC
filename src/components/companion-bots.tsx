@@ -79,13 +79,13 @@ export function CompanionBots() {
   };
 
   return (
-    <Card className="flex flex-col h-[70vh] max-h-[700px]">
-      <CardHeader>
+    <Card className="flex flex-col h-[80vh] md:h-[70vh] max-h-[800px] md:max-h-[700px]">
+      <CardHeader className="p-4 sm:p-6">
         <CardTitle>Companion Bots</CardTitle>
         <CardDescription>Chat with characters from your favorite BBC shows.</CardDescription>
         <div className="pt-2">
           <Select value={selectedCharId} onValueChange={handleCharacterChange} disabled={isPending}>
-            <SelectTrigger className="w-[200px]">
+            <SelectTrigger className="w-full sm:w-[240px]">
               <SelectValue placeholder="Select a character" />
             </SelectTrigger>
             <SelectContent>
@@ -96,7 +96,7 @@ export function CompanionBots() {
           </Select>
         </div>
       </CardHeader>
-      <CardContent className="flex-1 overflow-hidden">
+      <CardContent className="flex-1 overflow-hidden p-4 sm:p-6 pt-0">
         <ScrollArea className="h-full">
           <div className="space-y-6 pr-4">
             {messages.map((msg) => (
@@ -113,7 +113,7 @@ export function CompanionBots() {
           </div>
         </ScrollArea>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="p-4 sm:p-6 pt-0">
         <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
           <Input
             type="text"

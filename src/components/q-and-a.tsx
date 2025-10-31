@@ -63,12 +63,12 @@ export function QAndA() {
   };
 
   return (
-    <Card className="flex flex-col h-[70vh] max-h-[700px]">
-      <CardHeader>
+    <Card className="flex flex-col h-[80vh] md:h-[70vh] max-h-[800px] md:max-h-[700px]">
+      <CardHeader className="p-4 sm:p-6">
         <CardTitle>Trusted Q&amp;A</CardTitle>
         <CardDescription>Get neutral, sourced answers to your questions.</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 overflow-hidden">
+      <CardContent className="flex-1 overflow-hidden p-4 sm:p-6 pt-0">
         <ScrollArea className="h-full">
           <div className="space-y-6 pr-4">
             {messages.map((msg) => (
@@ -85,7 +85,7 @@ export function QAndA() {
           </div>
         </ScrollArea>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="p-4 sm:p-6 pt-0">
         <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
           <Input
             type="text"

@@ -7,10 +7,10 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-secondary/50">
       <Header />
-      <main className="flex-1 p-4 sm:p-6 md:p-8">
+      <main className="flex-1 p-4 md:p-6">
         <Tabs defaultValue="q-and-a" className="max-w-7xl mx-auto">
           <div className="flex justify-center">
-            <TabsList className="grid w-full max-w-md grid-cols-2 mb-6 bg-background">
+            <TabsList className="grid w-full max-w-sm grid-cols-2 mb-4 sm:mb-6">
               <TabsTrigger value="q-and-a">Trusted Q&amp;A</TabsTrigger>
               <TabsTrigger value="companion-bots">Companion Bots</TabsTrigger>
             </TabsList>
