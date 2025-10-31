@@ -20,13 +20,15 @@ export type QuestionResult = {
 export async function handleQuestion(question: string): Promise<QuestionResult> {
   try {
     const moderation = await moderateContent({ text: question });
-    if (!moderation.isSafe || moderation.requiresReview) {
+    if (!moderation.isSafe) {
       return { type: 'error', message: moderation.reason || 'Your question could not be processed due to content policies. Please rephrase and try again.' };
     }
 
-    const escalation = await escalateSensitiveTopic({ query: question });
-    if (escalation.isSensitive) {
-      return { type: 'escalated', message: escalation.escalationMessage || 'This is a sensitive topic and has been escalated for human review. Please check back later.' };
+    if (moderation.requiresReview) {
+      const escalation = await escalateSensitiveTopic({ query: question });
+      if (escalation.isSensitive) {
+        return { type: 'escalated', message: escalation.escalationMessage || 'This is a sensitive topic and has been escalated for human review. Please check back later.' };
+      }
     }
 
     const qaResult = await answerQuestion({ question });
